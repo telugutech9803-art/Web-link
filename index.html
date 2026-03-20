@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revathi Dhanush 143 - AI Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/dist/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #ff00cc, #3333ff);
+            --dark-bg: #0f0c29;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .app-header h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary-grad);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 204, 0.4);
+            transition: 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .btn-generate:active {
+            transform: scale(0.95);
+        }
+
+        .result-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prompt-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid #ff00cc;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .marketing-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed #3333ff;
+        }
+
+        .label {
+            color: #ff00cc;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-weight: 700;
+            color: #00ffcc;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="app-header">
+        <h1>Revathi Dhanush 143</h1>
+        <p class="text-secondary small">Professional AI Prompt Generator</p>
+    </div>
+
+    <button class="btn-generate" onclick="generateContent()">GENERATE VIRAL PROMPTS</button>
+
+    <div id="resultArea" class="result-section">
+        <div class="prompt-box">
+            <span class="label">PROMPT 1</span>
+            <div id="p1"></div>
+        </div>
+
+        <div class="prompt-box">
+            <span class="label">PROMPT 2</span>
+            <div id="p2"></div>
+        </div>
+
+        <div class="marketing-box">
+            <span class="label">YOUTUBE MARKETING</span>
+            <p><strong>Title (Telugu):</strong> <span id="tTel"></span></p>
+            <p><strong>Title (English):</strong> <span id="tEng"></span></p>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <p><strong>Description:</strong> <span id="desc"></span></p>
+            <p><strong>Keywords:</strong> <span id="keys"></span></p>
+            <p><strong>Hashtags:</strong> <span id="tags"></span></p>
+            <p><strong>Trending Music:</strong> <span id="music"></span></p>
+        </div>
+
+        <div class="footer-text">NEXT nenu inkoka prompt isthanu</div>
+    </div>
+</div>
+
+<script>
+    const materials = [
+        "Glowing Radioactive Emerald Crystal", "Melting Rainbow Galaxy Sphere", "Ancient Metallic Dragon Egg", 
+        "Living Liquid Gold Blob", "Frozen Neon Diamond Cube", "Giant Pulsing Jellyfish Core", 
+        "Hyper-detailed Obsidian Skull", "Bio-luminescent Deep Sea Pearl", "Cyberpunk Glitchy Rubik's Cube",
+        "Interstellar Dark Matter Orb", "Vibrant Magma Glass Sculpture", "Transparent Electric Brain Model"
+    ];
+
+    const musicList = ["Stranger Things Synthwave Remix", "Interstellar Main Theme (Sped Up)", "Bloody Mary Instrumental", "Sahara - Hensonn", "Nightcore - Under The Influence"];
+
+    function generateContent() {
+        // Randomly pick unique materials
+        let m1 = materials[Math.floor(Math.random() * materials.length)];
+        let m2 = materials.filter(m => m !== m1)[Math.floor(Math.random() * (materials.length - 1))];
+
+        const basePrompt = "85D 8k ULTRA FULL UHD cinematic pixar style 9:16 6-second, hyper-realistic macro shot of a ";
+        const suffix = " being slowly crushed by a heavy industrial hydraulic press in ultra-slow motion with satisfying destruction, 8K Unreal Engine 5 textures, and cinematic studio lighting for a viral YouTube Short, ensuring every generation features a completely unique, high-detail material that shatters or deforms with masterpiece-level physics.";
+
+        document.getElementById('p1').innerText = basePrompt + m1 + suffix;
+        document.getElementById('p2').innerText = basePrompt + m2 + suffix;
+
+        // Marketing Content
+        document.getElementById('tTel').innerText = "ఈ వస్తువు పగిలిపోవడం చూస్తే మైండ్ పోతుంది! 😱 Hydraulic Press vs " + m1;
+        document.getElementById('tEng').innerText = "Most Satisfying Destruction! Hydraulic Press Crushing " + m1 + " (8K)";
+        document.getElementById('desc').innerText = "ఈ వీడియోలో మేము ఒక పవర్ ఫుల్ హైడ్రాలిక్ ప్రెస్ తో రకరకాల వస్తువులను క్రష్ చేస్తున్నాము. ఈ అద్భుతమైన విజువల్స్ మరియు సాటిస్ఫైయింగ్ డిస్ట్రక్షన్ చూడండి.";
+        document.getElementById('keys').innerText = "Hydraulic Press, Satisfying Video, 8K Cinematic, ASMR Destruction, Pixar Style, Visual Effects, Physics Simulation";
+        document.getElementById('tags').innerText = "#HydraulicPress #Satisfying #8KVisuals #ShortsTelugu #ViralShorts #RevathiDhanush143";
+        document.getElementById('music').innerText = musicList[Math.floor(Math.random() * musicList.length)];
+
+        // Show result
+        document.getElementById('resultArea').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
